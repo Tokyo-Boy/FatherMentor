@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Father Mentor | Professional Paternal Guidance</title>
+    <style>
+        /* --- DAD-CORE DESIGN SYSTEM --- */
+        :root {
+            --cargo-khaki: #b9a07e;
+            --tool-blue: #0047ab;
+            --lawn-green: #4c9141;
+            --denim: #3b5998;
+            --white: #ffffff;
+            --dark: #333333;
+            --light-grey: #f4f4f4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 75px; /* Slightly taller for better spacing */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--tool-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            z-index: 1200;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--tool-blue);
+        }
+
+        /* --- HAMBURGER FIXES --- */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 10px; /* Bigger hit area */
+            z-index: 1200;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--dark);
+            transition: all 0.3s ease-in-out;
+            border-radius: 5px;
+        }
+
+        /* Hamburger Animation */
+        .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+        .toggle .line2 { opacity: 0; transform: translateX(-20px); }
+        .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), 
+                        url('images/heroimg.webp') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 75px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            margin-bottom: 1rem;
+            max-width: 900px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .btn-main {
+            background-color: var(--lawn-green);
+            color: white;
+            padding: 16px 35px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-main:hover {
+            background-color: #3d7534;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .section-padding {
+            padding: 80px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trust-bar {
+            background: var(--cargo-khaki);
+            padding: 25px 5%;
+            text-align: center;
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--light-grey);
+            padding: 35px;
+            border-radius: 8px;
+            transition: 0.3s;
+            border-bottom: 5px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--tool-blue);
+        }
+
+        .card h3 {
+            color: var(--tool-blue);
+            margin-bottom: 12px;
+        }
+
+        .dad-festo {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #222;
+            color: #888;
+            padding: 50px 5%;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer strong { color: var(--white); }
+
+        /* --- MOBILE NAVIGATION FIXES --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: 0; /* Cover full height */
+                background: var(--white);
+                height: 100vh;
+                width: 100%;
+                flex-direction: column;
+                justify-content: center;
+                transform: translateX(100%); /* Start completely off-screen */
+                transition: transform 0.4s cubic-bezier(0.77,0.2,0.05,1.0);
+                z-index: 1100;
+            }
+
+            /* This ensures the menu stays hidden until clicked */
+            .nav-active {
+                transform: translateX(0%);
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+                opacity: 0;
+            }
+
+            .nav-active li {
+                opacity: 1;
+                transition: opacity 0.4s ease 0.2s;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section-padding {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Father Mentor</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rent.html">Hire a Dad</a></li>
+                <li><a href="about.html">Our Values</a></li>
+                <li><a href="contact.html">Emergency Sigh</a></li>
+            </ul>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span class="line1"></span>
+                <span class="line2"></span>
+                <span class="line3"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Expert Advice. Firm Handshakes.</h1>
+            <p>From checking your oil to explaining why "we aren't cooling the whole neighborhood," our Mentors provide the paternal wisdom you're missing.</p>
+            <a href="rent.html" class="btn-main">Find Your Father Figure</a>
+        </section>
+
+        <section class="trust-bar">
+            <p>"I'm not mad, I'm just impressed you found this website." — Bill, Senior Handyman</p>
+        </section>
+
+        <section class="section-padding">
+            <h2 style="text-align:center; font-size: 2.2rem; margin-bottom: 40px;">Specialized Paternal Units</h2>
+            <div class="services-grid">
+                <div class="card">
+                    <h3>The Mechanical Mentor</h3>
+                    <p>Will stand over your shoulder while you change a tire, providing 10% help and 90% commentary on your choice of wrench.</p>
+                </div>
+                <div class="card">
+                    <h3>The Financial Oracle</h3>
+                    <p>Expert at looking at your bank statement, whistling through his teeth, and asking: "Do you really need this many subscriptions?"</p>
+                </div>
+                <div class="card">
+                    <h3>The Grill-Master</h3>
+                    <p>Rent a Dad to take over the BBQ at your next party. Comes equipped with high-socks and a "Kiss the Cook" apron.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding dad-festo">
+            <h2 style="margin-bottom: 20px;">The Dad-festo</h2>
+            <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+                We believe that every adult deserves someone to tell them their lawn is looking "sharp" and that they should "keep an eye on those clouds." 
+                Our mission is to bridge the gap between "I have no idea what I'm doing" and "Don't worry, I've got a bungee cord in the trunk."
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>&copy; 2026 Father Mentor LLC.</strong> All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">
+            Warning: Do not touch the thermostat. If you are cold, put on a sweater. 
+            Father Mentor is not responsible for emotional attachment to cargo shorts.
+        </p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        // Toggle logic
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+            hamburger.classList.toggle('toggle');
+            
+            // Prevent scrolling when menu is open
+            if(navLinks.classList.contains('nav-active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'initial';
+            }
+        });
+
+        // Close menu when a link is clicked
+        const links = document.querySelectorAll('.nav-links a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('nav-active');
+                hamburger.classList.remove('toggle');
+                document.body.style.overflow = 'initial';
+            });
+        });
+    </script>
+
+</body>
+</html>
